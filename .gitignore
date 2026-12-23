@@ -1,0 +1,5 @@
+.DS_Store
+next-stop-*.json
+next-stop-*.csv
+*.pdf
+*.docx

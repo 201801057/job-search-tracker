@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Stop: job search tracker</title>
+<meta name="description" content="A job search tracker that shows which resume gets replies. Your data stays in your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eaf0f8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h9l8-14h9" /><circle cx="20" cy="9" r="4.5" /></svg>Next Stop</a>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-board" aria-controls="view-board" aria-selected="true">Board</button>
+    <button role="tab" id="tab-replies" aria-controls="view-replies" aria-selected="false" tabindex="-1">Replies</button>
+    <button role="tab" id="tab-match" aria-controls="view-match" aria-selected="false" tabindex="-1">Resume match</button>
+  </nav>
+  <button class="primary" id="add">Add job</button>
+</header>
+
+<main>
+  <section id="view-board" role="tabpanel" aria-labelledby="tab-board">
+    <div class="hero">
+      <h1 id="headline"></h1>
+      <p id="subline"></p>
+      <ul id="due" class="due"></ul>
+    </div>
+    <div id="empty" class="empty" hidden>
+      <button class="primary" id="empty-add">Add your first job</button>
+      <button class="plain" id="empty-import">Import a jobs file</button>
+      <button class="plain" id="empty-sample">Look around with sample jobs</button>
+    </div>
+    <div class="board-scroll"><div id="board" class="board"></div></div>
+    <details id="closed" class="closed"><summary></summary><div class="closed-list"></div></details>
+  </section>
+
+  <section id="view-replies" role="tabpanel" aria-labelledby="tab-replies" hidden>
+    <div class="hero"><h1 id="reply-headline"></h1><p>A reply means the job reached screening or further. Rejections without a call don’t count.</p></div>
+    <div class="rates"><div><h2>By resume version</h2><div id="rate-resume"></div></div><div><h2>By where you found it</h2><div id="rate-source"></div></div></div>
+  </section>
+
+  <section id="view-match" role="tabpanel" aria-labelledby="tab-match" hidden>
+    <div class="hero"><h1>Check a job before you apply</h1><p>Paste the job description to see which of your skills it asks for, and what your resume doesn’t mention.</p></div>
+    <div class="match">
+      <div class="match-in">
+        <label for="jd">Job description</label><textarea id="jd" rows="12" placeholder="Paste the full description here"></textarea>
+        <label for="skills">Skills on your resume, separated by commas</label><textarea id="skills" rows="5"></textarea>
+      </div>
+      <div id="match-out" class="match-out" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Jobs are saved only in this browser. Download a backup before you clear its data or switch device.</p>
+  <div>
+    <button class="link" id="import">Import</button>
+    <button class="link" id="backup">Download backup</button>
+    <button class="link" id="csv">Export to CSV</button>
+    <button class="link" id="clear">Delete everything</button>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dialog-title">Add job</h2>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <label class="wide">Job link<input name="url" type="url" placeholder="https://"></label>
+    <label>Company<input name="company" required maxlength="120"></label>
+    <label>Role<input name="role" required maxlength="200"></label>
+    <label>Location<input name="location" maxlength="160"></label>
+    <label>Stage<select name="stage"></select></label>
+    <label>Resume version<input name="resume" list="resumes" maxlength="120" placeholder="e.g. Java Backend AI"></label>
+    <label>Found on<input name="source" list="sources" maxlength="80" placeholder="Filled in from the link"></label>
+    <label data-sent>Applied on<input name="appliedOn" type="date"></label>
+    <label data-sent>Follow up on<input name="followUp" type="date"></label>
+    <label data-saved>Apply before<input name="deadline" type="date"></label>
+    <label class="wide">Notes<textarea name="notes" rows="4" maxlength="5000"></textarea></label>
+    <datalist id="resumes"></datalist><datalist id="sources"></datalist>
+    <div class="actions wide">
+      <button type="button" class="link danger" id="delete">Delete job</button>
+      <button type="button" class="plain" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Save job</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden><span></span><button class="link">Undo</button></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
